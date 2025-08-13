@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>NixicClient</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url('background.jpg'); /* Замени на свой фон */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      background-color: #111; /* fallback */
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      opacity: 0.85;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    a.button {
+      padding: 15px 30px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border: 1px solid white;
+      color: white;
+      text-decoration: none;
+      font-size: 1.1em;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    a.button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2em;
+      }
+
+      a.button {
+        font-size: 1em;
+        padding: 12px 25px;
+      }
+
+      p {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>NixicClient</h1>
+  <p>Бесплатный Minecraft чит с качеством премиум</p>
+  <div class="buttons">
+    <a href="https://dsc.gg/nixic" class="button" target="_blank">Наш Discord</a>
+    <a href="https://example.com/download.zip" class="button" target="_blank">Скачать</a>
+  </div>
+</body>
+</html>
