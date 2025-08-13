@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NixicClient</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" />
   <style>
     * {
       margin: 0;
@@ -13,50 +13,94 @@
     }
 
     body {
-      background-image: url('background.jpg'); /* Замени на свой фон */
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: white;
-      height: 100vh;
+      background-color: #0e0e0e;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: url('79030ca1-5c7e-426c-9d2d-6d191a6d8f48.png') no-repeat center center;
+      background-size: cover;
+      opacity: 0.85;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 10px 20px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: white;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .header-left,
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .lang-switch {
+      cursor: pointer;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      user-select: none;
+      transition: background 0.3s;
+    }
+    .lang-switch:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* Главная секция */
+    .hero {
+      background: url('background.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
       padding: 20px;
-      background-color: #111; /* fallback */
-      animation: fadeIn 2s ease-in-out;
+      padding-top: 70px; /* Отступ чтобы не прятался под шапкой */
     }
 
-    h1 {
+    .hero h1 {
       font-size: 3.5em;
       margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
     }
 
-    p {
+    .hero p {
       font-size: 1.2em;
       margin-bottom: 30px;
       opacity: 0.85;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
     }
 
     .buttons {
       display: flex;
-      gap: 20px;
+      gap: 15px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
     a.button {
-      padding: 15px 30px;
+      padding: 14px 28px;
       background-color: rgba(0, 0, 0, 0.6);
       border: 1px solid white;
       color: white;
       text-decoration: none;
-      font-size: 1.1em;
-      border-radius: 10px;
-      transition: all 0.3s ease;
+      border-radius: 8px;
+      transition: 0.3s;
     }
 
     a.button:hover {
@@ -64,40 +108,153 @@
       transform: scale(1.05);
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Преимущества */
+    .features {
+      padding: 60px 20px;
+      background-color: #111;
+      text-align: center;
     }
 
-    /* Адаптивность */
+    .features h2 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      justify-items: center;
+    }
+
+    .feature {
+      background-color: #1a1a1a;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      max-width: 280px;
+      text-align: center;
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    .feature p {
+      font-size: 0.95em;
+      opacity: 0.85;
+    }
+
     @media (max-width: 600px) {
-      h1 {
+      .hero h1 {
         font-size: 2.2em;
       }
-
-      a.button {
-        font-size: 1em;
-        padding: 12px 25px;
-      }
-
-      p {
+      .hero p {
         font-size: 1em;
       }
     }
   </style>
 </head>
 <body>
-  <h1>NixicClient</h1>
-  <p>Бесплатный Minecraft чит с качеством премиум</p>
-  <div class="buttons">
-    <a href="https://dsc.gg/nixic" class="button" target="_blank">Наш Discord</a>
-    <a href="https://example.com/download.zip" class="button" target="_blank">Скачать</a>
-  </div>
+
+  <header>
+    <div class="header-left">
+      <strong>Nixic</strong> <span style="background:#7950f2; padding: 2px 6px; border-radius: 6px; font-size: 0.8em;">1.16.5</span>
+    </div>
+    <div class="header-right">
+      <span class="lang-switch" id="langSwitch">🇷🇺 Русский</span>
+      <a href="#" style="color: white; text-decoration: none; margin-left: 15px; background: #7950f2; padding: 6px 12px; border-radius: 6px;">Авторизация</a>
+    </div>
+  </header>
+
+  <!-- Главная секция -->
+  <section class="hero">
+    <h1 id="title">NixicClient</h1>
+    <p id="subtitle">Бесплатный Minecraft чит с качеством премиум</p>
+    <div class="buttons">
+      <a href="https://dsc.gg/nixic" class="button" target="_blank" id="discordBtn">Наш Discord</a>
+      <a href="https://example.com/download.zip" class="button" target="_blank" id="downloadBtn">Скачать</a>
+    </div>
+  </section>
+
+  <!-- Секция Преимуществ -->
+  <section class="features">
+    <h2 id="featuresTitle">Наши преимущества</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>🎨 Красивый внешний вид</h3>
+        <p>Много визуальных фич и настройка оформления под себя.</p>
+      </div>
+      <div class="feature">
+        <h3>⚙️ Настраиваемость</h3>
+        <p>Гибкие функции и конфиги от других пользователей.</p>
+      </div>
+      <div class="feature">
+        <h3>🚀 Оптимизация</h3>
+        <p>Запускается даже на слабых ПК благодаря постоянной оптимизации.</p>
+      </div>
+      <!-- Блок поддержки удалён -->
+    </div>
+  </section>
+
+<script>
+  const langSwitch = document.getElementById('langSwitch');
+
+  const translations = {
+    ru: {
+      langLabel: '🇷🇺 Русский',
+      title: 'NixicClient',
+      subtitle: 'Бесплатный Minecraft чит с качеством премиум',
+      discordBtn: 'Наш Discord',
+      downloadBtn: 'Скачать',
+      featuresTitle: 'Наши преимущества',
+      feature1Title: '🎨 Красивый внешний вид',
+      feature1Text: 'Много визуальных фич и настройка оформления под себя.',
+      feature2Title: '⚙️ Настраиваемость',
+      feature2Text: 'Гибкие функции и конфиги от других пользователей.',
+      feature3Title: '🚀 Оптимизация',
+      feature3Text: 'Запускается даже на слабых ПК благодаря постоянной оптимизации.'
+    },
+    en: {
+      langLabel: '🇺🇸 English',
+      title: 'NixicClient',
+      subtitle: 'Free Minecraft cheat with premium quality',
+      discordBtn: 'Our Discord',
+      downloadBtn: 'Download',
+      featuresTitle: 'Our Advantages',
+      feature1Title: '🎨 Beautiful Design',
+      feature1Text: 'Lots of visual features and customizable look.',
+      feature2Title: '⚙️ Customizability',
+      feature2Text: 'Flexible functions and configs from other users.',
+      feature3Title: '🚀 Optimization',
+      feature3Text: 'Runs even on weak PCs thanks to constant optimization.'
+    }
+  };
+
+  let currentLang = 'ru';
+
+  langSwitch.addEventListener('click', () => {
+    currentLang = currentLang === 'ru' ? 'en' : 'ru';
+    const t = translations[currentLang];
+    langSwitch.textContent = t.langLabel;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('subtitle').textContent = t.subtitle;
+    document.getElementById('discordBtn').textContent = t.discordBtn;
+    document.getElementById('downloadBtn').textContent = t.downloadBtn;
+    document.getElementById('featuresTitle').textContent = t.featuresTitle;
+
+    const features = document.querySelectorAll('.feature');
+    features[0].querySelector('h3').textContent = t.feature1Title;
+    features[0].querySelector('p').textContent = t.feature1Text;
+    features[1].querySelector('h3').textContent = t.feature2Title;
+    features[1].querySelector('p').textContent = t.feature2Text;
+    features[2].querySelector('h3').textContent = t.feature3Title;
+    features[2].querySelector('p').textContent = t.feature3Text;
+  });
+</script>
+
 </body>
 </html>
